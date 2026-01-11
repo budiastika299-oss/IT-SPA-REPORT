@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunset Point - Report IT 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --sunset-primary: #ff7e5f;
+            --sunset-secondary: #feb47b;
+            --sunset-accent: #864ba2;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fdf8f6;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 126, 95, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(134, 75, 162, 0.05) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+
+        .sunset-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .sunset-gradient {
+            background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 50%, #864ba2 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 10s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(255, 126, 95, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(255, 126, 95, 0.4);
+        }
+
+        .status-badge {
+            transition: all 0.4s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { 
+            background: #feb47b; 
+            border-radius: 10px;
+        }
+
+        .input-focus:focus {
+            border-color: var(--sunset-primary);
+            box-shadow: 0 0 0 4px rgba(255, 126, 95, 0.15);
+        }
+    </style>
+</head>
+<body class="text-gray-800 pb-12">
+
+    <!-- Navigation -->
+    <nav class="sunset-gradient text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white/20 p-2 rounded-lg backdrop-blur-md">
+                    <i class="fas fa-sun text-2xl animate-pulse"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight block leading-none">SUNSET POINT</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] font-medium opacity-80">IT Department</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 bg-black/10 px-4 py-2 rounded-full backdrop-blur-sm border border-white/10">
+                <i class="fas fa-user-shield text-xs opacity-70"></i>
+                <span class="text-xs font-bold tracking-wide">I KADEK BUDIASTIKA</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        
+        <!-- Header -->
+        <header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="space-y-1">
+                <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Report IT <span class="text-transparent bg-clip-text sunset-gradient">Dashboard</span></h1>
+                <p class="text-gray-500 font-medium">Monitoring kendala teknis operasional tahun 2026</p>
+            </div>
+            <div class="sunset-glass px-6 py-3 rounded-2xl card-shadow border-orange-100 flex items-center space-x-4">
+                <div class="bg-orange-100 p-2 rounded-xl">
+                    <i class="far fa-calendar-alt text-orange-600"></i>
+                </div>
+                <div>
+                    <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Tanggal Hari Ini</p>
+                    <span id="currentFullDate" class="text-sm font-bold text-gray-700"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <!-- Total -->
+            <div class="bg-white p-1 rounded-3xl card-shadow">
+                <div class="p-6 rounded-[calc(1.5rem-1px)] border border-orange-50 bg-gradient-to-br from-white to-orange-50/30">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-orange-500/10 p-3 rounded-2xl">
+                            <i class="fas fa-clipboard-list text-orange-600 text-xl"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-orange-600 bg-orange-100 px-2 py-1 rounded-lg">TOTAL</span>
+                    </div>
+                    <h3 id="totalReports" class="text-4xl font-black text-gray-900 mb-1">0</h3>
+                    <p class="text-sm font-medium text-gray-500">Laporan Masuk 2026</p>
+                </div>
+            </div>
+            <!-- Pending -->
+            <div class="bg-white p-1 rounded-3xl card-shadow">
+                <div class="p-6 rounded-[calc(1.5rem-1px)] border border-yellow-50 bg-gradient-to-br from-white to-yellow-50/30">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-yellow-500/10 p-3 rounded-2xl">
+                            <i class="fas fa-spinner fa-spin text-yellow-600 text-xl"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-yellow-600 bg-yellow-100 px-2 py-1 rounded-lg">PROSES</span>
+                    </div>
+                    <h3 id="pendingReports" class="text-4xl font-black text-gray-900 mb-1">0</h3>
+                    <p class="text-sm font-medium text-gray-500">Sedang Dikerjakan</p>
+                </div>
+            </div>
+            <!-- Resolved -->
+            <div class="bg-white p-1 rounded-3xl card-shadow">
+                <div class="p-6 rounded-[calc(1.5rem-1px)] border border-green-50 bg-gradient-to-br from-white to-green-50/30">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="bg-green-500/10 p-3 rounded-2xl">
+                            <i class="fas fa-check-double text-green-600 text-xl"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-green-600 bg-green-100 px-2 py-1 rounded-lg">SELESAI</span>
+                    </div>
+                    <h3 id="resolvedReports" class="text-4xl font-black text-gray-900 mb-1">0</h3>
+                    <p class="text-sm font-medium text-gray-500">Berhasil Teratasi</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- Form Section -->
+            <div class="lg:col-span-4">
+                <div class="bg-white p-8 rounded-3xl card-shadow border border-gray-100 sticky top-28">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-2 h-8 sunset-gradient rounded-full"></div>
+                        <h2 class="text-2xl font-extrabold text-gray-900">Input Laporan</h2>
+                    </div>
+                    
+                    <form id="reportForm" class="space-y-5">
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-1">Nama Pelapor</label>
+                            <input type="text" id="reporterName" required placeholder="Siapa yang melapor?"
+                                class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl input-focus outline-none transition-all font-medium">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-1">Departemen</label>
+                            <select id="department" class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl input-focus outline-none transition-all font-medium appearance-none">
+                                <option value="Front Office">Front Office</option>
+                                <option value="F&B Service">F&B Service</option>
+                                <option value="Housekeeping">Housekeeping</option>
+                                <option value="Accounting">Accounting</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="IT Support">IT Support</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-1">Detail Kendala</label>
+                            <textarea id="issueDescription" required rows="4" placeholder="Apa masalah teknisnya?"
+                                class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl input-focus outline-none transition-all font-medium resize-none"></textarea>
+                        </div>
+                        <div class="space-y-3 p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                            <label class="text-xs font-bold text-gray-500 uppercase tracking-widest block text-center">Tingkat Urgensi</label>
+                            <div class="flex justify-between gap-2">
+                                <label class="flex-1 cursor-pointer group">
+                                    <input type="radio" name="priority" value="Biasa" checked class="hidden peer">
+                                    <div class="text-center py-2 rounded-xl border-2 border-transparent bg-white peer-checked:border-blue-500 peer-checked:text-blue-600 transition-all font-bold text-xs text-gray-400 shadow-sm">Biasa</div>
+                                </label>
+                                <label class="flex-1 cursor-pointer group">
+                                    <input type="radio" name="priority" value="Penting" class="hidden peer">
+                                    <div class="text-center py-2 rounded-xl border-2 border-transparent bg-white peer-checked:border-orange-500 peer-checked:text-orange-600 transition-all font-bold text-xs text-gray-400 shadow-sm">Penting</div>
+                                </label>
+                                <label class="flex-1 cursor-pointer group">
+                                    <input type="radio" name="priority" value="Darurat" class="hidden peer">
+                                    <div class="text-center py-2 rounded-xl border-2 border-transparent bg-white peer-checked:border-red-500 peer-checked:text-red-600 transition-all font-bold text-xs text-gray-400 shadow-sm">Darurat</div>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" 
+                            class="w-full sunset-gradient text-white font-extrabold py-4 rounded-2xl btn-hover shadow-lg uppercase tracking-widest text-sm flex items-center justify-center space-x-2">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Simpan Laporan</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- List Section -->
+            <div class="lg:col-span-8">
+                <div class="bg-white rounded-[2rem] card-shadow border border-gray-100 overflow-hidden">
+                    <div class="p-8 border-b border-gray-50 flex flex-col sm:flex-row justify-between items-center bg-white gap-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-8 bg-purple-500 rounded-full"></div>
+                            <h2 class="text-2xl font-extrabold text-gray-900">Rekapitulasi IT</h2>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="copyTableData()" class="px-5 py-2.5 bg-orange-50 text-orange-600 rounded-xl text-xs font-bold hover:bg-orange-600 hover:text-white transition-all flex items-center shadow-sm border border-orange-100">
+                                <i class="fas fa-copy mr-2"></i> SALIN DATA
+                            </button>
+                            <button onclick="clearAllData()" class="px-5 py-2.5 bg-red-50 text-red-500 rounded-xl text-xs font-bold hover:bg-red-500 hover:text-white transition-all flex items-center shadow-sm border border-red-100">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50/50 text-gray-400 text-[10px] uppercase font-black tracking-[0.2em]">
+                                    <th class="px-8 py-5">Waktu Lapor</th>
+                                    <th class="px-8 py-5">Identitas</th>
+                                    <th class="px-8 py-5">Kendala</th>
+                                    <th class="px-8 py-5 text-center">Status</th>
+                                    <th class="px-8 py-5 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportList" class="divide-y divide-gray-50">
+                                <!-- Data Laporan -->
+                            </tbody>
+                        </table>
+                        <div id="emptyState" class="p-24 text-center">
+                            <div class="w-24 h-24 bg-orange-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-cloud-sun text-4xl text-orange-200"></i>
+                            </div>
+                            <p class="text-xl font-extrabold text-gray-900 mb-2">Belum Ada Laporan</p>
+                            <p class="text-gray-400 max-w-xs mx-auto text-sm font-medium">Sistem IT Sunset Point sedang berjalan lancar tanpa kendala hari ini.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 hidden bg-gray-900/90 backdrop-blur-md text-white px-8 py-4 rounded-2xl shadow-2xl items-center space-x-4 z-50 transition-all duration-500 border border-white/10">
+        <div id="toastIcon" class="bg-sunset-primary p-1.5 rounded-lg">
+            <i class="fas fa-check text-xs"></i>
+        </div>
+        <span id="toastMsg" class="font-bold text-xs tracking-wider uppercase"></span>
+    </div>
+
+    <script>
+        // Set Today's Date in Header
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentFullDate').innerText = new Date().toLocaleDateString('id-ID', options);
+
+        // Load data
+        let reports = JSON.parse(localStorage.getItem('sunset_reports_2026')) || [];
+
+        const reportForm = document.getElementById('reportForm');
+        const reportList = document.getElementById('reportList');
+        const emptyState = document.getElementById('emptyState');
+        const toast = document.getElementById('toast');
+
+        updateUI();
+
+        reportForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const newReport = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleString('id-ID', { 
+                    day: '2-digit', 
+                    month: 'short', 
+                    year: 'numeric',
+                    hour: '2-digit', 
+                    minute: '2-digit'
+                }),
+                reporter: document.getElementById('reporterName').value,
+                dept: document.getElementById('department').value,
+                issue: document.getElementById('issueDescription').value,
+                priority: document.querySelector('input[name="priority"]:checked').value,
+                status: 'Open'
+            };
+
+            reports.unshift(newReport);
+            saveData();
+            reportForm.reset();
+            showToast("LAPORAN BERHASIL DISIMPAN");
+        });
+
+        function saveData() {
+            localStorage.setItem('sunset_reports_2026', JSON.stringify(reports));
+            updateUI();
+        }
+
+        function updateUI() {
+            if (reports.length > 0) {
+                emptyState.classList.add('hidden');
+            } else {
+                emptyState.classList.remove('hidden');
+            }
+
+            reportList.innerHTML = reports.map(report => `
+                <tr class="hover:bg-orange-50/30 transition-all duration-300">
+                    <td class="px-8 py-6">
+                        <div class="text-[11px] font-extrabold text-orange-600 mb-0.5 tracking-tight">${report.timestamp}</div>
+                        <div class="text-[9px] text-gray-300 font-bold uppercase tracking-widest">REF: ${report.id.toString().slice(-5)}</div>
+                    </td>
+                    <td class="px-8 py-6">
+                        <div class="font-extrabold text-gray-900 text-sm mb-1">${report.reporter}</div>
+                        <div class="text-[9px] text-gray-400 font-black bg-gray-100 px-2 py-1 rounded-md inline-block uppercase tracking-wider">${report.dept}</div>
+                    </td>
+                    <td class="px-8 py-6">
+                        <p class="text-gray-600 text-sm font-medium mb-2 max-w-[200px] line-clamp-2">${report.issue}</p>
+                        <span class="px-2 py-0.5 rounded-md text-[8px] font-black uppercase tracking-[0.1em] shadow-sm ${getPriorityClass(report.priority)}">
+                            ${report.priority}
+                        </span>
+                    </td>
+                    <td class="px-8 py-6 text-center">
+                        <div class="inline-block px-4 py-1.5 rounded-xl text-[9px] font-black tracking-widest shadow-sm border border-black/5 status-badge ${getStatusClass(report.status)}">
+                            ${report.status.toUpperCase()}
+                        </div>
+                    </td>
+                    <td class="px-8 py-6 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="changeStatus(${report.id})" class="w-10 h-10 flex items-center justify-center bg-white border border-gray-100 text-blue-500 rounded-xl hover:bg-blue-500 hover:text-white transition-all shadow-sm group">
+                                <i class="fas fa-sync-alt text-xs group-hover:rotate-180 transition-transform duration-500"></i>
+                            </button>
+                            <button onclick="deleteReport(${report.id})" class="w-10 h-10 flex items-center justify-center bg-white border border-gray-100 text-red-400 rounded-xl hover:bg-red-500 hover:text-white transition-all shadow-sm">
+                                <i class="fas fa-trash-alt text-xs"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            updateStats();
+        }
+
+        function getPriorityClass(p) {
+            if (p === 'Darurat') return 'bg-red-500 text-white';
+            if (p === 'Penting') return 'bg-orange-500 text-white';
+            return 'bg-blue-500 text-white';
+        }
+
+        function getStatusClass(s) {
+            if (s === 'Resolved') return 'bg-green-500 text-white';
+            if (s === 'In Progress') return 'bg-yellow-400 text-gray-900';
+            return 'bg-gray-100 text-gray-400';
+        }
+
+        function changeStatus(id) {
+            const report = reports.find(r => r.id === id);
+            if (report.status === 'Open') report.status = 'In Progress';
+            else if (report.status === 'In Progress') report.status = 'Resolved';
+            else report.status = 'Open';
+            
+            saveData();
+            showToast("STATUS UPDATED");
+        }
+
+        function deleteReport(id) {
+            if (confirm("Hapus laporan ini secara permanen?")) {
+                reports = reports.filter(r => r.id !== id);
+                saveData();
+                showToast("LAPORAN DIHAPUS");
+            }
+        }
+
+        function clearAllData() {
+            if (confirm("Hapus SEMUA data laporan IT 2026?")) {
+                reports = [];
+                saveData();
+                showToast("DATABASE DIBERSIHKAN");
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('totalReports').innerText = reports.length;
+            document.getElementById('pendingReports').innerText = reports.filter(r => r.status === 'In Progress').length;
+            document.getElementById('resolvedReports').innerText = reports.filter(r => r.status === 'Resolved').length;
+        }
+
+        function showToast(msg) {
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        function copyTableData() {
+            if (reports.length === 0) return;
+            let text = `SUNSET POINT IT REPORT - 2026\n`;
+            text += `ADMIN: I KADEK BUDIASTIKA\n`;
+            text += `------------------------------------\n\n`;
+            reports.forEach((r, i) => {
+                text += `${i+1}. [${r.status}] ${r.timestamp}\n   Pelapor: ${r.reporter} (${r.dept})\n   Masalah: ${r.issue}\n\n`;
+            });
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            showToast("DATA COPIED TO CLIPBOARD");
+        }
+    </script>
+</body>
+</html>
